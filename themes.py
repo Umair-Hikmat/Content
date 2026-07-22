@@ -8,7 +8,7 @@ the renderer (video_builder.py) reads these tokens and never hardcodes
 colors itself.
 """
 
-from typing import Dict, List, Tuple
+from typing import Dict, List, Optional, Tuple
 
 # ---------------------------------------------------------------------------
 # Font resolution
@@ -105,6 +105,149 @@ THEMES: Dict[str, Dict] = {
         "body_font": "poppins_regular",
         "card_style": "pill",
     },
+    "Ocean Breeze": {
+        "description": "Cool teal-to-blue gradient with crisp white cards — calm, modern, and easy to read.",
+        "gradient": ((10, 60, 90), (5, 110, 130)),
+        "accent": (0, 220, 200),
+        "wrong": (60, 90, 100),
+        "text": (255, 255, 255),
+        "text_dim": (190, 225, 230),
+        "option_bg": (15, 80, 105),
+        "option_border": (0, 220, 200),
+        "display_font": "montserrat_black",
+        "body_font": "montserrat_regular",
+        "card_style": "pill",
+    },
+    "Retro Game Show": {
+        "description": "Hot pink and electric blue on black — 80s arcade marquee energy.",
+        "gradient": ((25, 5, 35), (10, 5, 20)),
+        "accent": (255, 0, 128),
+        "wrong": (60, 60, 70),
+        "text": (0, 240, 255),
+        "text_dim": (200, 180, 255),
+        "option_bg": (35, 10, 50),
+        "option_border": (0, 240, 255),
+        "display_font": "bebas",
+        "body_font": "poppins_regular",
+        "card_style": "square",
+    },
+    "Corporate Clean": {
+        "description": "Light grey with a single blue accent — safe, professional, presentation-friendly.",
+        "gradient": ((246, 247, 250), (230, 233, 240)),
+        "accent": (37, 99, 235),
+        "wrong": (210, 210, 215),
+        "text": (25, 30, 40),
+        "text_dim": (90, 95, 110),
+        "option_bg": (255, 255, 255),
+        "option_border": (210, 214, 225),
+        "display_font": "montserrat_black",
+        "body_font": "montserrat_regular",
+        "card_style": "square",
+    },
+    "Halloween Spooky": {
+        "description": "Black-to-deep-purple with pumpkin orange accents — seasonal horror-trivia mood.",
+        "gradient": ((10, 6, 14), (35, 10, 45)),
+        "accent": (255, 140, 0),
+        "wrong": (60, 40, 70),
+        "text": (240, 230, 255),
+        "text_dim": (170, 140, 200),
+        "option_bg": (28, 12, 38),
+        "option_border": (255, 140, 0),
+        "display_font": "bebas",
+        "body_font": "poppins_regular",
+        "card_style": "pill",
+    },
+    "Christmas Sparkle": {
+        "description": "Deep evergreen with festive red and gold accents.",
+        "gradient": ((6, 40, 24), (10, 60, 36)),
+        "accent": (220, 40, 50),
+        "wrong": (70, 80, 75),
+        "text": (255, 255, 255),
+        "text_dim": (210, 230, 215),
+        "option_bg": (12, 55, 34),
+        "option_border": (240, 200, 90),
+        "display_font": "montserrat_black",
+        "body_font": "poppins_regular",
+        "card_style": "pill",
+    },
+    "Cyberpunk Grid": {
+        "description": "Near-black with acid yellow-green and magenta duotone accents — high-energy tech vibe.",
+        "gradient": ((8, 8, 12), (18, 8, 24)),
+        "accent": (215, 255, 0),
+        "wrong": (55, 45, 65),
+        "text": (255, 255, 255),
+        "text_dim": (255, 120, 220),
+        "option_bg": (24, 16, 32),
+        "option_border": (255, 0, 200),
+        "display_font": "bebas",
+        "body_font": "montserrat_regular",
+        "card_style": "underline",
+    },
+    "Golden Hour": {
+        "description": "Warm cream-to-amber gradient with deep brown text — elegant, editorial feel.",
+        "gradient": ((250, 230, 200), (235, 170, 110)),
+        "accent": (180, 90, 30),
+        "wrong": (210, 195, 175),
+        "text": (60, 35, 20),
+        "text_dim": (110, 80, 55),
+        "option_bg": (255, 246, 235),
+        "option_border": (200, 150, 100),
+        "display_font": "poppins_bold",
+        "body_font": "poppins_regular",
+        "card_style": "underline",
+    },
+    "Forest Adventure": {
+        "description": "Mossy greens and earthy browns — nature, geography, and outdoors quizzes.",
+        "gradient": ((20, 45, 30), (45, 65, 35)),
+        "accent": (200, 220, 60),
+        "wrong": (75, 85, 65),
+        "text": (245, 250, 235),
+        "text_dim": (195, 210, 175),
+        "option_bg": (30, 55, 38),
+        "option_border": (200, 220, 60),
+        "display_font": "montserrat_black",
+        "body_font": "montserrat_regular",
+        "card_style": "square",
+    },
+    "Cotton Candy": {
+        "description": "Playful lilac-to-pink gradient with bubbly rounded cards — kid- and family-friendly.",
+        "gradient": ((225, 210, 250), (255, 200, 230)),
+        "accent": (150, 90, 230),
+        "wrong": (225, 220, 230),
+        "text": (60, 40, 80),
+        "text_dim": (120, 100, 140),
+        "option_bg": (255, 255, 255),
+        "option_border": (200, 170, 240),
+        "display_font": "poppins_bold",
+        "body_font": "poppins_regular",
+        "card_style": "pill",
+    },
+    "Midnight Gold": {
+        "description": "Black with metallic gold accents — premium, awards-show feel.",
+        "gradient": ((12, 12, 14), (24, 20, 10)),
+        "accent": (212, 175, 55),
+        "wrong": (55, 55, 58),
+        "text": (245, 240, 225),
+        "text_dim": (170, 160, 140),
+        "option_bg": (26, 24, 20),
+        "option_border": (212, 175, 55),
+        "display_font": "montserrat_black",
+        "body_font": "montserrat_regular",
+        "card_style": "underline",
+    },
+    "Tropical Vibes": {
+        "description": "Vivid turquoise-to-lime gradient — summer, travel, and pop trivia.",
+        "gradient": ((0, 150, 160), (120, 200, 60)),
+        "accent": (255, 90, 90),
+        "wrong": (90, 130, 110),
+        "text": (255, 255, 255),
+        "text_dim": (225, 250, 220),
+        "option_bg": (0, 110, 120),
+        "option_border": (255, 90, 90),
+        "display_font": "bebas",
+        "body_font": "poppins_regular",
+        "card_style": "pill",
+    },
 }
 
 THEME_NAMES: List[str] = list(THEMES.keys())
@@ -112,6 +255,40 @@ THEME_NAMES: List[str] = list(THEMES.keys())
 
 def get_theme(name: str) -> Dict:
     return THEMES.get(name, THEMES[THEME_NAMES[0]])
+
+
+def customize_theme(
+    base_theme: Dict,
+    font_scale: float = 1.0,
+    bg_mode: str = "gradient",
+    bg_color: Optional[Tuple[int, int, int]] = None,
+    bg_image=None,
+    watermark_image=None,
+    watermark_position: str = "bottom-right",
+    watermark_opacity: float = 0.85,
+    watermark_scale: float = 0.15,
+) -> Dict:
+    """
+    Return a copy of base_theme with rendering overrides applied.
+    bg_mode: "gradient" (theme default) | "solid" | "image" | "animated"
+    bg_color: RGB tuple, used when bg_mode == "solid"
+    bg_image: a PIL.Image, used when bg_mode == "image"
+    watermark_image: a PIL.Image (ideally RGBA with transparency) or None
+    watermark_position: "top-left" | "top-right" | "bottom-left" | "bottom-right" | "center"
+    watermark_opacity: 0.0-1.0
+    watermark_scale: watermark width as a fraction of frame width (e.g. 0.15 = 15%)
+    """
+    theme = dict(base_theme)  # shallow copy is enough; we only add/replace keys
+    theme["_font_scale"] = font_scale
+    theme["_bg_mode"] = bg_mode
+    theme["_bg_color"] = bg_color
+    theme["_bg_image"] = bg_image
+    theme["_watermark_image"] = watermark_image
+    theme["_watermark_position"] = watermark_position
+    theme["_watermark_opacity"] = watermark_opacity
+    theme["_watermark_scale"] = watermark_scale
+    return theme
+
 
 
 # ---------------------------------------------------------------------------
