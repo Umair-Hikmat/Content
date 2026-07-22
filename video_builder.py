@@ -273,13 +273,12 @@ def build_quiz_video(
     intro_audio_path = os.path.join(work_dir, "intro.mp3")
     synthesize_speech(quiz.get("intro_text", quiz["title"]), voice_label, intro_audio_path,
                        engine_preference=engine_preference)
-    intro_dur = max(get_audio_duration(intro_audio_path) + 0.6, 2.0)
+    intro_audio_clip = AudioFileClip(intro_audio_path)
+    intro_dur = max(intro_audio_clip.duration + 0.6, 2.0)
     intro_img = render_intro(theme, quiz["title"], quiz.get("intro_text", ""), size)
     intro_img_path = os.path.join(work_dir, "intro.png")
     intro_img.save(intro_img_path)
-    intro_clip = ImageClip(intro_img_path).set_duration(intro_dur).set_audio(
-        AudioFileClip(intro_audio_path).set_duration(intro_dur)
-    )
+    intro_clip = ImageClip(intro_img_path).set_duration(intro_dur).set_audio(intro_audio_clip)
     clips.append(intro_clip)
     tick("Rendered intro")
 
@@ -294,14 +293,13 @@ def build_quiz_video(
         )
         q_audio_path = os.path.join(work_dir, f"q{idx}.mp3")
         synthesize_speech(q_text_for_voice, voice_label, q_audio_path, engine_preference=engine_preference)
+        q_audio_clip = AudioFileClip(q_audio_path)
         # add a short thinking pause after the voiceover finishes
-        q_dur = get_audio_duration(q_audio_path) + 3.0
+        q_dur = q_audio_clip.duration + 3.0
         q_img = render_question(theme, idx, q_total, q["question"], options, size)
         q_img_path = os.path.join(work_dir, f"q{idx}.png")
         q_img.save(q_img_path)
-        q_clip = ImageClip(q_img_path).set_duration(q_dur).set_audio(
-            AudioFileClip(q_audio_path).set_start(0).set_duration(min(get_audio_duration(q_audio_path), q_dur))
-        )
+        q_clip = ImageClip(q_img_path).set_duration(q_dur).set_audio(q_audio_clip)
         clips.append(q_clip)
         tick(f"Rendered question {idx}")
 
@@ -312,14 +310,13 @@ def build_quiz_video(
             reveal_text += " " + fun_fact
         reveal_audio_path = os.path.join(work_dir, f"reveal{idx}.mp3")
         synthesize_speech(reveal_text, voice_label, reveal_audio_path, engine_preference=engine_preference)
-        reveal_dur = max(get_audio_duration(reveal_audio_path) + 0.8, 2.0)
+        reveal_audio_clip = AudioFileClip(reveal_audio_path)
+        reveal_dur = max(reveal_audio_clip.duration + 0.8, 2.0)
         reveal_img = render_question(theme, idx, q_total, q["question"], options, size,
                                       revealed_index=correct_idx, correct_index=correct_idx)
         reveal_img_path = os.path.join(work_dir, f"reveal{idx}.png")
         reveal_img.save(reveal_img_path)
-        reveal_clip = ImageClip(reveal_img_path).set_duration(reveal_dur).set_audio(
-            AudioFileClip(reveal_audio_path).set_duration(reveal_dur)
-        )
+        reveal_clip = ImageClip(reveal_img_path).set_duration(reveal_dur).set_audio(reveal_audio_clip)
         clips.append(reveal_clip)
         tick(f"Rendered answer reveal {idx}")
 
@@ -327,13 +324,12 @@ def build_quiz_video(
     outro_text = quiz.get("outro_text", "Thanks for playing!")
     outro_audio_path = os.path.join(work_dir, "outro.mp3")
     synthesize_speech(outro_text, voice_label, outro_audio_path, engine_preference=engine_preference)
-    outro_dur = max(get_audio_duration(outro_audio_path) + 0.6, 2.0)
+    outro_audio_clip = AudioFileClip(outro_audio_path)
+    outro_dur = max(outro_audio_clip.duration + 0.6, 2.0)
     outro_img = render_outro(theme, outro_text, size)
     outro_img_path = os.path.join(work_dir, "outro.png")
     outro_img.save(outro_img_path)
-    outro_clip = ImageClip(outro_img_path).set_duration(outro_dur).set_audio(
-        AudioFileClip(outro_audio_path).set_duration(outro_dur)
-    )
+    outro_clip = ImageClip(outro_img_path).set_duration(outro_dur).set_audio(outro_audio_clip)
     clips.append(outro_clip)
     tick("Rendered outro")
 
